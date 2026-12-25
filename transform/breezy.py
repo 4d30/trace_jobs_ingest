@@ -127,7 +127,6 @@ def _extract_interval(salary_field):
                        sequential((_extract_values_salary,
                                    itemgetter(0),
                                    looks_like_salary),))
-
     is_monthly = branch(partial(_a_in_b, '/ monthly'),
                      lambda x: 'P1M',
                      sequential((lambda x: x,
@@ -239,11 +238,13 @@ def _extract_values_salary(salary_field):
                                  '')
     steps = (remove_symbol,
              methodcaller('replace', '/ day', ''),
-             methodcaller('replace', '/ hr', ''),
              methodcaller('replace', '/ hour', ''),
-             methodcaller('replace', '/ year', ''),
-             methodcaller('replace', '/ month', ''),
+             methodcaller('replace', '/ por hora', ''),
+             methodcaller('replace', '/ hr', ''),
              methodcaller('replace', '/ week', ''),
+             methodcaller('replace', '/ biweely', ''),
+             methodcaller('replace', '/ month', ''),
+             methodcaller('replace', '/ year', ''),
              methodcaller('replace', ',', ''),
              methodcaller('replace', '\u2013', '-'),
              methodcaller('split', '-'),
